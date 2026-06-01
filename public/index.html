@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFA Institute — Podcast Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-wordmark">CFA Institute</span>
+        <span class="header-pipe">|</span>
+        <span class="header-title">Podcast Insights</span>
+      </div>
+      <div class="header-meta">
+        <span id="last-updated" class="meta-label">Loading…</span>
+        <button class="refresh-btn" id="refresh-btn" title="Refresh data">&#8635;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Loading state -->
+    <div id="loading" class="loading-screen">
+      <div class="spinner"></div>
+      <p>Fetching podcast data…</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="error" class="error-screen hidden">
+      <p class="error-msg" id="error-msg"></p>
+      <button class="refresh-btn" onclick="loadData()">Try again</button>
+    </div>
+
+    <!-- Dashboard content -->
+    <div id="dashboard" class="hidden">
+
+      <!-- Summary strip -->
+      <section class="summary-strip">
+        <div class="summary-card">
+          <div class="summary-value" id="total-shows">—</div>
+          <div class="summary-label">Shows</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-value" id="total-episodes">—</div>
+          <div class="summary-label">Total Episodes</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-value" id="total-hours">—</div>
+          <div class="summary-label">Hours of Content</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-value" id="avg-duration">—</div>
+          <div class="summary-label">Avg Episode Length</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-value" id="latest-episode-date">—</div>
+          <div class="summary-label">Most Recent Episode</div>
+        </div>
+      </section>
+
+      <!-- Show cards -->
+      <section class="section">
+        <h2 class="section-title">Shows</h2>
+        <div class="show-grid" id="show-grid"></div>
+      </section>
+
+      <!-- Publishing activity chart -->
+      <section class="section">
+        <h2 class="section-title">Publishing Activity <span class="section-sub">— episodes per month, last 24 months</span></h2>
+        <div class="chart-card">
+          <canvas id="activity-chart"></canvas>
+        </div>
+      </section>
+
+      <!-- Episode detail panel -->
+      <section class="section" id="episodes-section">
+        <div class="episodes-header">
+          <h2 class="section-title" id="episodes-title">Episodes</h2>
+          <div class="episodes-controls">
+            <select id="show-filter" class="filter-select">
+              <option value="all">All shows</option>
+            </select>
+            <input type="text" id="episode-search" class="search-input" placeholder="Search episodes…" />
+          </div>
+        </div>
+        <div class="episode-table-wrap">
+          <table class="episode-table">
+            <thead>
+              <tr>
+                <th>Episode</th>
+                <th>Show</th>
+                <th>Published</th>
+                <th>Duration</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="episode-tbody"></tbody>
+          </table>
+          <div id="load-more-wrap" class="load-more-wrap hidden">
+            <button id="load-more-btn" class="load-more-btn">Load more</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
