@@ -45,6 +45,27 @@ const SHOWS = [
     rssUrl: "https://feeds.libsyn.com/226034/rss",
     color: "#EA792D",
   },
+  {
+    id: "cfa-society-chicago",
+    name: "CFA Society Chicago",
+    libsynId: "241046",
+    rssUrl: "https://feeds.libsyn.com/241046/rss",
+    color: "#9DDCE0",
+  },
+  {
+    id: "cfa-dfw-charterholder-chatter",
+    name: "CFA DFW Charterholder Chatter",
+    libsynId: "392987",
+    rssUrl: "https://feeds.libsyn.com/392987/rss",
+    color: "#50037F",
+  },
+  {
+    id: "compound-insights",
+    name: "Compound Insights",
+    libsynId: "200660",
+    rssUrl: "https://feeds.libsyn.com/200660/rss",
+    color: "#BFBFBF",
+  },
 ];
 
 // Simple in-memory cache: { url -> { data, fetchedAt } }
